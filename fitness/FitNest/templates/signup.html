@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Fitness Tracker - Sign Up</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:url("https://images.unsplash.com/photo-1571019613914-85f342c1d4b1") no-repeat center/cover;
+}
+
+.container{
+width:370px;
+padding:40px;
+border-radius:15px;
+background:rgba(255,255,255,0.15);
+backdrop-filter:blur(10px);
+box-shadow:0 8px 30px rgba(0,0,0,0.3);
+text-align:center;
+color:white;
+}
+
+h2{
+margin-bottom:25px;
+font-size:28px;
+}
+
+input{
+width:100%;
+padding:12px;
+margin:10px 0;
+border:none;
+border-radius:6px;
+outline:none;
+}
+
+button{
+width:100%;
+padding:12px;
+margin-top:10px;
+border:none;
+border-radius:6px;
+background:#ff4b2b;
+color:white;
+font-size:16px;
+font-weight:bold;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+background:#d93b1e;
+}
+
+p{
+margin-top:15px;
+}
+
+a{
+color:#ff4b2b;
+text-decoration:none;
+font-weight:bold;
+}
+
+.message{
+margin-bottom:10px;
+color:yellow;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Create Fitness Account</h2>
+
+{% if messages %}
+{% for message in messages %}
+<div class="message">{{ message }}</div>
+{% endfor %}
+{% endif %}
+
+<form method="POST">
+{% csrf_token %}
+
+<input type="text" name="username" placeholder="Username" required>
+
+<input type="email" name="email" placeholder="Email Address" required>
+
+<input type="password" name="password" placeholder="Password" required>
+
+<input type="password" name="confirm_password" placeholder="Confirm Password" required>
+
+<button type="submit">Sign Up</button>
+
+<p>Already have an account? <a href="/login/">Login</a></p>
+
+</form>
+
+</div>
+
+</body>
+</html>

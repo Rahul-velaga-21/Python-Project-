@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Fitness Tracker Dashboard</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI;
+}
+
+body{
+background:url("https://images.unsplash.com/photo-1517836357463-d25dfeac3438") no-repeat center/cover;
+color:white;
+min-height:100vh;
+}
+
+/* HEADER */
+
+header{
+background:rgba(0,0,0,0.7);
+padding:20px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+/* DASHBOARD */
+
+.container{
+padding:25px;
+}
+
+.card{
+background:rgba(255,255,255,0.15);
+padding:20px;
+border-radius:10px;
+margin-bottom:20px;
+backdrop-filter:blur(8px);
+}
+
+/* BODY FOCUS BUTTONS */
+
+.focus button{
+padding:12px 20px;
+margin:6px;
+border:none;
+border-radius:6px;
+background:#ff4b2b;
+color:white;
+cursor:pointer;
+transition:0.3s;
+}
+
+.focus button:hover{
+transform:scale(1.1);
+}
+
+/* WORKOUT SECTION */
+
+.workout-section{
+display:none;
+padding:20px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:20px;
+}
+
+.exercise{
+background:rgba(255,255,255,0.2);
+border-radius:10px;
+overflow:hidden;
+text-align:center;
+transition:0.3s;
+}
+
+.exercise:hover{
+transform:scale(1.05);
+}
+
+.exercise img{
+width:100%;
+height:150px;
+object-fit:cover;
+}
+
+.info{
+padding:10px;
+}
+
+.timer-btn{
+padding:6px 12px;
+border:none;
+background:#00ff9d;
+border-radius:5px;
+cursor:pointer;
+margin-top:5px;
+}
+
+.timer{
+margin-top:5px;
+font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>Fitness Tracker</h2>
+<h3>Welcome, Rahul</h3>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h3>Challenges</h3>
+<p>30 Pushups Daily</p>
+<p>Run 5 KM</p>
+<p>Drink 3L Water</p>
+</div>
+
+<div class="card">
+<h3>Weekly Goal</h3>
+<p>✔ Complete 5 workouts</p>
+<p>✔ Burn 2000 calories</p>
+</div>
+
+<div class="card focus">
+
+<h3>Body Focus Workouts</h3>
+
+<button onclick="showWorkout('abs')">Abs</button>
+<button onclick="showWorkout('arms')">Arms</button>
+<button onclick="showWorkout('chest')">Chest</button>
+<button onclick="showWorkout('legs')">Legs</button>
+<button onclick="showWorkout('back')">Back</button>
+<button onclick="showWorkout('shoulders')">Shoulders</button>
+
+</div>
+
+</div>
+
+<!-- ABS -->
+
+<div id="abs" class="workout-section">
+<h2>Abs Exercises</h2>
+
+<div class="grid">
+
+<div class="exercise">
+<img src="https://image2url.com/r2/default/images/1774168509918-3d28334a-11ca-4472-a595-12b33fa8dcce.jpg">
+<div class="info"><p>Crunches</p><p>Sets:3</p>
+<button class="timer-btn" onclick="startTimer(this)">Start</button>
+<div class="timer">30s</div></div>
+</div>
+
+<div class="exercise">
+<img src="https://image2url.com/r2/default/images/1774168623980-28b5b20d-9c8f-4c35-b044-81d330261767.avif">
+<div class="info"><p>Plank</p><p>Sets:3</p>
+<button class="timer-btn" onclick="startTimer(this)">Start</button>
+<div class="timer">30s</div></div>
+</div>
+
+<div class="exercise">
+<img src="https://image2url.com/r2/default/images/1774168682914-5274b2a5-43d5-454f-a240-ee0616cc401e.webp">
+<div class="info"><p>Leg Raises</p><p>Sets:3</p>
+<button class="timer-btn" onclick="startTimer(this)">Start</button>
+<div class="timer">30s</div></div>
+</div>
+
+<div class="exercise">
+<img src="https://image2url.com/r2/default/images/1774168761552-b4a03844-beb6-4772-9f3a-4d2692cefa73.webp">
+<div class="info"><p>Russian Twist</p><p>Sets:3</p>
+<button class="timer-btn" onclick="startTimer(this)">Start</button>
+<div class="timer">30s</div></div>
+</div>
+
+<div class="exercise">
+<img src="https://image2url.com/r2/default/images/1774168882607-49916ef1-e276-4d67-a8c3-6e73c5277fc3.jpg">
+<div class="info"><p>Mountain Climbers</p><p>Sets:3</p>
+<button class="timer-btn" onclick="startTimer(this)">Start</button>
+<div class="timer">30s</div></div>
+</div>
+
+<div class="exercise">
+<img src="https://image2url.com/r2/default/images/1774168936244-01a9343f-ca88-454c-aefb-3bdd850b74d9.avif">
+<div class="info"><p>V-Ups</p><p>Sets:3</p>
+<button class="timer-btn" onclick="startTimer(this)">Start</button>
+<div class="timer">30s</div></div>
+</div>
+
+</div>
+</div>
+
+<!-- ARMS -->
+
+<div id="arms" class="workout-section">
+<h2>Arms Exercises</h2>
+
+<div class="grid">
+
+<div class="exercise">
+<img src="https://image2url.com/r2/default/images/1774169005778-e9debb7e-4cd5-43be-8d33-0fbfb0b81b43.webp">
+<div class="info"><p>Bicep Curl</p><p>Sets:3</p>
+<button class="timer-btn" onclick="startTimer(this)">Start</button>
+<div class="timer">30s</div></div>
+</div>
+
+<div class="exercise">
+<img src="https://image2url.com/r2/default/images/1774169083900-4a9971f3-b4a0-43ec-a302-119c1685000a.webp">
+<div class="info"><p>Tricep Dip</p><p>Sets:3</p>
+<button class="timer-btn" onclick="startTimer(this)">Start</button>
+<div class="timer">30s</div></div>
+</div>
+
+<div class="exercise">
+<img src="https://image2url.com/r2/default/images/1774169132949-270060c8-0cb1-4e84-9104-3e3de763e1fa.webp">
+<div class="info"><p>Hammer Curl</p><p>Sets:3</p>
+<button class="timer-btn" onclick="startTimer(this)">Start</button>
+<div class="timer">30s</div></div>
+</div>
+
+<div class="exercise">
+<img src="https://image2url.com/r2/default/images/1774169187439-686abf8f-bbf1-4c78-ba3f-cc781b1a2780.webp">
+<div class="info"><p>Push Ups</p><p>Sets:3</p>
+<button class="timer-btn" onclick="startTimer(this)">Start</button>
+<div class="timer">30s</div></div>
+</div>
+
+<div class="exercise">
+<img src="https://image2url.com/r2/default/images/1774169325800-aed452b7-3c2f-40bb-8cb5-836f1793fb5d.webp">
+<div class="info"><p>Arm Circles</p><p>Sets:3</p>
+<button class="timer-btn" onclick="startTimer(this)">Start</button>
+<div class="timer">30s</div></div>
+</div>
+
+<div class="exercise">
+<img src="https://image2url.com/r2/default/images/1774169412261-3ae5689e-dcd0-490c-8bb3-08247e53eadd.webp">
+<div class="info"><p>Concentration Curl</p><p>Sets:3</p>
+<button class="timer-btn" onclick="startTimer(this)">Start</button>
+<div class="timer">30s</div></div>
+</div>
+
+</div>
+</div>
+
+<!-- CHEST -->
+
+<div id="chest" class="workout-section">
+<h2>Chest Exercises</h2>
+
+<div class="grid">
+
+<div class="exercise">
+<img src="https://image2url.com/r2/default/images/1774169187439-686abf8f-bbf1-4c78-ba3f-cc781b1a2780.webp">
+<div class="info"><p>Push Ups</p><p>Sets:3</p>
+<button class="timer-btn" onclick="startTimer(this)">Start</button>
+<div class="timer">30s</div></div>
+</div>
+
+<div class="exercise">
+<img src="https://image2url.com/r2/default/images/1774169516171-197d4f39-069a-45fe-8b21-f75c5246d8cc.webp">
+<div class="info"><p>Bench Press</p><p>Sets:3</p>
+<button class="timer-btn" onclick="startTimer(this)">Start</button>
+<div class="timer">30s</div></div>
+</div>
+
+<div class="exercise">
+<img src="https://image2url.com/r2/default/images/1774169601126-b4c4c529-b980-4ab5-a847-3fbde56d687d.webp">
+<div class="info"><p>Chest Fly</p><p>Sets:3</p>
+<button class="timer-btn" onclick="startTimer(this)">Start</button>
+<div class="timer">30s</div></div>
+</div>
+
+<div class="exercise">
+<img src="https://image2url.com/r2/default/images/1774169516171-197d4f39-069a-45fe-8b21-f75c5246d8cc.webp">
+<div class="info"><p>Incline Press</p><p>Sets:3</p>
+<button class="timer-btn" onclick="startTimer(this)">Start</button>
+<div class="timer">30s</div></div>
+</div>
+
+<div class="exercise">
+<img src="https://image2url.com/r2/default/images/1774171415200-12fe1c5e-b86b-4eb4-8c2a-ce35885b5621.jpg">
+<div class="info"><p>Decline Pushup</p><p>Sets:3</p>
+<button class="timer-btn" onclick="startTimer(this)">Start</button>
+<div class="timer">30s</div></div>
+</div>
+
+<div class="exercise">
+<img src="https://image2url.com/r2/default/images/1774169806014-e36a28dc-144c-4692-a621-6fbd9e9e7f5a.webp">
+<div class="info"><p>Cable Fly</p><p>Sets:3</p>
+<button class="timer-btn" onclick="startTimer(this)">Start</button>
+<div class="timer">30s</div></div>
+</div>
+
+</div>
+</div>
+
+<!-- LEGS -->
+
+<div id="legs" class="workout-section">
+<h2>Leg Exercises</h2>
+
+<div class="grid">
+
+<div class="exercise">
+<img src="https://image2url.com/r2/default/images/1774169879270-6fec714d-e665-4d2f-bf0c-92f2560694e1.webp">
+<div class="info"><p>Squats</p><p>Sets:3</p>
+<button class="timer-btn" onclick="startTimer(this)">Start</button>
+<div class="timer">30s</div></div>
+</div>
+
+<div class="exercise">
+<img src="https://image2url.com/r2/default/images/1774169932900-5e84b123-ef1f-413a-a3ac-50916dcf6962.webp">
+<div class="info"><p>Lunges</p><p>Sets:3</p>
+<button class="timer-btn" onclick="startTimer(this)">Start</button>
+<div class="timer">30s</div></div>
+</div>
+
+<div class="exercise">
+<img src="https://image2url.com/r2/default/images/1774169986600-abb0b6e0-e137-4dc1-beff-d01d7e532af0.webp">
+<div class="info"><p>Leg Press</p><p>Sets:3</p>
+<button class="timer-btn" onclick="startTimer(this)">Start</button>
+<div class="timer">30s</div></div>
+</div>
+
+<div class="exercise">
+<img src="https://image2url.com/r2/default/images/1774170034075-725e6527-af71-4a6e-bb1c-45b77b3704ab.jpg">
+<div class="info"><p>Calf Raises</p><p>Sets:3</p>
+<button class="timer-btn" onclick="startTimer(this)">Start</button>
+<div class="timer">30s</div></div>
+</div>
+
+<div class="exercise">
+<img src="https://image2url.com/r2/default/images/1774170173857-2599ddb4-6f39-49de-88e5-53c023efdaaf.jpg">
+<div class="info"><p>Step Ups</p><p>Sets:3</p>
+<button class="timer-btn" onclick="startTimer(this)">Start</button>
+<div class="timer">30s</div></div>
+</div>
+
+<div class="exercise">
+<img src="https://image2url.com/r2/default/images/1774170241771-37ac2398-57a0-4532-9437-d7b1e9d8876d.jpg">
+<div class="info"><p>Jump Squats</p><p>Sets:3</p>
+<button class="timer-btn" onclick="startTimer(this)">Start</button>
+<div class="timer">30s</div></div>
+</div>
+
+</div>
+</div>
+
+<!-- BACK -->
+
+<div id="back" class="workout-section">
+<h2>Back Exercises</h2>
+
+<div class="grid">
+
+<div class="exercise">
+<img src="https://image2url.com/r2/default/images/1774170291820-90c34498-0f01-4406-af08-8b3b659694f4.jpg">
+<div class="info"><p>Pull Ups</p><p>Sets:3</p>
+<button class="timer-btn" onclick="startTimer(this)">Start</button>
+<div class="timer">30s</div></div>
+</div>
+
+<div class="exercise">
+<img src="https://image2url.com/r2/default/images/1774170347201-9d4c31cc-4ac3-4c08-89cb-a578de894415.png">
+<div class="info"><p>Deadlift</p><p>Sets:3</p>
+<button class="timer-btn" onclick="startTimer(this)">Start</button>
+<div class="timer">30s</div></div>
+</div>
+
+<div class="exercise">
+<img src="https://image2url.com/r2/default/images/1774170399361-076a44a1-4d27-4f8d-92a4-b0df43de4c87.jpg">
+<div class="info"><p>Lat Pulldown</p><p>Sets:3</p>
+<button class="timer-btn" onclick="startTimer(this)">Start</button>
+<div class="timer">30s</div></div>
+</div>
+
+<div class="exercise">
+<img src="https://image2url.com/r2/default/images/1774170451114-11da326b-6bab-4e3d-88e2-7c706df6ccf4.png">
+<div class="info"><p>Seated Row</p><p>Sets:3</p>
+<button class="timer-btn" onclick="startTimer(this)">Start</button>
+<div class="timer">30s</div></div>
+</div>
+
+<div class="exercise">
+<img src="https://image2url.com/r2/default/images/1774170512559-563d5439-c536-4e97-8985-e569dbc36e80.jpg">
+<div class="info"><p>Superman</p><p>Sets:3</p>
+<button class="timer-btn" onclick="startTimer(this)">Start</button>
+<div class="timer">30s</div></div>
+</div>
+
+<div class="exercise">
+<img src="https://image2url.com/r2/default/images/1774170558000-18038e88-54e8-4c08-a34c-0a197fc6f3b1.jpg">
+<div class="info"><p>Back Extension</p><p>Sets:3</p>
+<button class="timer-btn" onclick="startTimer(this)">Start</button>
+<div class="timer">30s</div></div>
+</div>
+
+</div>
+</div>
+
+<!-- SHOULDERS -->
+
+<div id="shoulders" class="workout-section">
+<h2>Shoulder Exercises</h2>
+
+<div class="grid">
+
+<div class="exercise">
+<img src="https://image2url.com/r2/default/images/1774170622887-9fa5bc79-679a-40e9-8266-25b64196b593.jpg">
+<div class="info"><p>Shoulder Press</p><p>Sets:3</p>
+<button class="timer-btn" onclick="startTimer(this)">Start</button>
+<div class="timer">30s</div></div>
+</div>
+
+<div class="exercise">
+<img src="https://image2url.com/r2/default/images/1774171123928-a73f474d-616b-4d30-9244-54732031c221.jpg">
+<div class="info"><p>Lateral Raise</p><p>Sets:3</p>
+<button class="timer-btn" onclick="startTimer(this)">Start</button>
+<div class="timer">30s</div></div>
+</div>
+
+<div class="exercise">
+<img src="https://image2url.com/r2/default/images/1774171151031-0cd4a697-50cd-4da7-be8b-db753e394e33.jpg">
+<div class="info"><p>Front Raise</p><p>Sets:3</p>
+<button class="timer-btn" onclick="startTimer(this)">Start</button>
+<div class="timer">30s</div></div>
+</div>
+
+<div class="exercise">
+<img src="https://image2url.com/r2/default/images/1774171176592-89286004-be9b-4c13-a5fa-acea22c5a607.jpg">
+<div class="info"><p>Arnold Press</p><p>Sets:3</p>
+<button class="timer-btn" onclick="startTimer(this)">Start</button>
+<div class="timer">30s</div></div>
+</div>
+
+<div class="exercise">
+<img src="https://image2url.com/r2/default/images/1774171198503-fbc44d16-2c2d-4128-a5d1-aabd17f41461.jpg">
+<div class="info"><p>Upright Row</p><p>Sets:3</p>
+<button class="timer-btn" onclick="startTimer(this)">Start</button>
+<div class="timer">30s</div></div>
+</div>
+
+<div class="exercise">
+<img src="https://image2url.com/r2/default/images/1774170734840-1bc9c379-c409-4636-bb35-911e19e640a6.png">
+<div class="info"><p>Face Pull</p><p>Sets:3</p>
+<button class="timer-btn" onclick="startTimer(this)">Start</button>
+<div class="timer">30s</div></div>
+</div>
+
+</div>
+</div>
+
+<script>
+
+function showWorkout(part){
+
+let sections=document.querySelectorAll(".workout-section");
+
+sections.forEach(section=>{
+section.style.display="none";
+});
+
+document.getElementById(part).style.display="block";
+
+}
+
+function startTimer(button){
+
+let timer=button.nextElementSibling;
+
+let time=30;
+
+timer.innerHTML=time+"s";
+
+let countdown=setInterval(function(){
+
+time--;
+timer.innerHTML=time+"s";
+
+if(time<=0){
+clearInterval(countdown);
+timer.innerHTML="Done ✔";
+}
+
+},1000);
+
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Fitness Tracker - Personal Details</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:url("https://images.unsplash.com/photo-1517836357463-d25dfeac3438") no-repeat center/cover;
+}
+
+.container{
+width:380px;
+padding:40px;
+border-radius:15px;
+background:rgba(255,255,255,0.15);
+backdrop-filter: blur(10px);
+box-shadow:0 8px 30px rgba(0,0,0,0.3);
+text-align:center;
+color:white;
+}
+
+h2{
+margin-bottom:25px;
+font-size:28px;
+}
+
+input{
+width:100%;
+padding:12px;
+margin:12px 0;
+border:none;
+border-radius:6px;
+outline:none;
+}
+
+button{
+width:100%;
+padding:12px;
+margin-top:10px;
+border:none;
+border-radius:6px;
+background:#00ff9d;
+color:black;
+font-size:16px;
+font-weight:bold;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+background:#00cc7a;
+}
+
+label{
+display:block;
+text-align:left;
+margin-top:10px;
+font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Personal Details</h2>
+
+<form>
+
+<label>Age</label>
+<input type="number" placeholder="Enter your age" required>
+
+<label>Height (cm)</label>
+<input type="number" placeholder="Enter your height" required>
+
+<label>Weight (kg)</label>
+<input type="number" placeholder="Enter your weight" required>
+
+<button type="submit">Save Details</button>
+
+</form>
+
+</div>
+
+</body>
+</html>

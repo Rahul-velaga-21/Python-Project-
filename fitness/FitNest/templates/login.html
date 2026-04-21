@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Fitness Tracker - Login</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:url("https://images.unsplash.com/photo-1554284126-aa88f22d8b74") no-repeat center/cover;
+}
+
+.container{
+width:350px;
+padding:40px;
+border-radius:15px;
+background:rgba(255,255,255,0.15);
+backdrop-filter:blur(10px);
+box-shadow:0 8px 30px rgba(0,0,0,0.3);
+text-align:center;
+color:white;
+}
+
+h2{
+margin-bottom:25px;
+font-size:28px;
+}
+
+input{
+width:100%;
+padding:12px;
+margin:10px 0;
+border:none;
+border-radius:6px;
+outline:none;
+}
+
+button{
+width:100%;
+padding:12px;
+margin-top:10px;
+border:none;
+border-radius:6px;
+background:#00ff9d;
+color:black;
+font-size:16px;
+font-weight:bold;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+background:#00cc7a;
+}
+
+p{
+margin-top:15px;
+}
+
+a{
+color:#00ff9d;
+text-decoration:none;
+font-weight:bold;
+}
+
+.message{
+margin-bottom:10px;
+color:yellow;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Fitness Tracker Login</h2>
+
+{% if messages %}
+{% for message in messages %}
+<div class="message">{{ message }}</div>
+{% endfor %}
+{% endif %}
+
+<form method="POST">
+{% csrf_token %}
+
+<input type="text" name="username" placeholder="Username" required>
+
+<input type="password" name="password" placeholder="Password" required>
+
+<button type="submit">Login</button>
+
+<p>Don't have an account? <a href="/signup/">Sign Up</a></p>
+
+</form>
+
+</div>
+
+</body>
+</html>
